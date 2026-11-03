@@ -17,8 +17,8 @@ format: gfm
 ```{r}
 library(dplyr)
 library(ggplot2)
-votive_Figurines <- readxl::read_excel("data/m_othering_14_04_2025.xlsx") |> 
-   slice_head(n = 5) |>
+votive_Figurines <- readxl::read_excel("data/m_othering_14_04_2025.xlsx")  
+Variable_data <- votive_Figurines |> slice_head(n = 5) |>
     select(c(-`Modern administrative region`, -`Manufacturing Technique`, -`Exact Location?`, -Latitude, -Longitude, -`Estimated Unc. Radius (km)`, -Site, -`Context Description`, -`Sacred Place Location`, -`Presence of Water?`, -`Buried Person`, -`Additional Votives Related to Motherhood/Childhood`, -`Typology (Pedrucci 2021; 2022)`, -`Sub-Typology (Pedrucci 2021; 2022)`, -`Reported Max. Height (cm)`, -`Complete Object?`, `Number of Subadults`)) 
 
 ```
