@@ -4,13 +4,15 @@ author: "Ariana Conrad"
 format: gfm
 ---
 
+
 ## Hypothesis
 
 1- The terracotta votive figurines differ by historical region in the positions and clothes of the subadult, as well the signs of care towards the subadult and the contact with the subadult from the adult.
 
 2- There are no distinct differences with positions and the clothes of the subadult, nor with the signs of care towards the subadult and the contact with the subadult from the adult by the historical region of the terracotta votive figurines.
 
-3-  There are some distinct differences with positions and the clothes of the subadult, but not with the signs of care towards the subadult and the contact with the subadult from the adult by the historical region of the terracotta votive figurines.
+3-  There are some distinct differences with positions and the clothes of the subadult, but not with the signs of care towards the subadult and the contact with the subadult from the adult by the historical region of the terracotta votive figurines. 
+
 
 ## Variables
 

@@ -17,6 +17,7 @@ the subadult, but not with the signs of care towards the subadult and
 the contact with the subadult from the adult by the historical region of
 the terracotta votive figurines.
 
+
 ## Variables
 
 ``` r
