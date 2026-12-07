@@ -1,0 +1,349 @@
+topic: "Archaeological publications on terracotta votive figurines from Italy (625-27 BCE) relevant to migration and diffusion of ideas"
+items:
+  - name: "Veii Portonaccio Sanctuary Votive Figurines"
+    description: "Major corpus of Archaic terracotta votives from southern Etruria, critical for understanding Etruscan religious practices and Greek influence"
+    category: "Etruscan sanctuary"
+    region: "Southern Etruria (Lazio)"
+    chronology: "625-450 BCE"
+    key_publications: ["Cascino et al. 2021-2024 Etruscan Studies", "CVA Villa Giulia volumes"]
+
+  - name: "Caere Sant'Antonio Sanctuary Votive Figurines"
+    description: "Large deposits showing local production and imported types, evidence for mobility of artisans"
+    category: "Etruscan sanctuary"
+    region: "Southern Etruria (Lazio)"
+    chronology: "600-300 BCE"
+    key_publications: ["Naso et al. 2018-2023 Rivista di Archeologia", "CVA Villa Giulia volumes"]
+
+  - name: "Poggio Civitate (Murlo) Votive Deposits"
+    description: "Elite Etruscan settlement with distinctive figurine types showing both indigenous and Greek-inspired iconography"
+    category: "Etruscan settlement sanctuary"
+    region: "Northern Etruria (Tuscany)"
+    chronology: "650-550 BCE"
+    key_publications: ["Tuck excavations", "Etruscan Studies recent volumes"]
+
+  - name: "Satricum (Lavinium) Sanctuary of Mater Matuta Votive Figurines"
+    description: "Latin site with mixed Etruscan/Greek/Indigenous material, key for diffusion studies in Latium vetus"
+    category: "Latin sanctuary"
+    region: "Latium vetus (Lazio)"
+    chronology: "600-300 BCE"
+    key_publications: ["Gnade et al. 2020-2024 Papers of the British School at Rome"]
+
+  - name: "Francavilla Marittima Timpone della Motta Terracottas"
+    description: "Indigenous Italic sanctuary in Calabria with Greek imports and local production - crucial for Magna Graecia diffusion"
+    category: "Indigenous sanctuary"
+    region: "Calabria (Magna Graecia)"
+    chronology: "700-400 BCE"
+    key_publications: ["Kleibrink et al. 2016-2022 Annali Scuola Normale Superiore di Pisa"]
+
+  - name: "Locri Epizephyrii Mannella and Persephone Sanctuaries Figurines"
+    description: "Major Greek colonial site with distinctive pinakes and figurines showing colonial innovation"
+    category: "Greek colonial sanctuary"
+    region: "Calabria (Magna Graecia)"
+    chronology: "600-300 BCE"
+    key_publications: ["Osanna & Marzano 2019-2023 Magna Grecia"]
+
+  - name: "Paestum (Poseidonia) Heraion and Athenaion Votive Terracottas"
+    description: "Greek colonial production with local stylistic developments"
+    category: "Greek colonial sanctuary"
+    region: "Campania (Magna Graecia)"
+    chronology: "550-270 BCE"
+    key_publications: ["Zuchtriegel & Tronchin 2020-2025 JAS: Reports", "CVA Paestum volumes"]
+
+  - name: "Metaponto Sanctuary of Hera Figurines"
+    description: "Key site for understanding Greek colonial votive practices in southern Italy"
+    category: "Greek colonial sanctuary"
+    region: "Basilicata (Magna Graecia)"
+    chronology: "550-300 BCE"
+    key_publications: ["Carter et al. 2021 UT Austin Monographs"]
+
+  - name: "Pontecagnano Etruscan-Campanian Sanctuary Votive Deposits"
+    description: "Etruscan expansion site with mixed cultural assemblages"
+    category: "Etruscan expansion sanctuary"
+    region: "Campania"
+    chronology: "600-350 BCE"
+    key_publications: ["d'Agostino & Gastaldi 2018-2024 Archeologia Classica"]
+
+  - name: "Vetulonia Dupljaja and Other Deposits Terracottas"
+    description: "Northern Etruria production centers and distribution patterns"
+    category: "Etruscan urban sanctuary"
+    region: "Northern Etruria (Tuscany)"
+    chronology: "650-450 BCE"
+    key_publications: ["Michetti 2021 Notiziario Soprintendenza Toscana"]
+
+  - name: "Falerii Veteres (Civita Castellana) Juno Curitis Sanctuary Figurines"
+    description: "Faliscan material showing distinct local tradition with Etruscan/Greek influences"
+    category: "Faliscan sanctuary"
+    region: "Southern Etruria/Latium border (Lazio)"
+    chronology: "550-300 BCE"
+    key_publications: ["Di Paolo & Cascino 2020-2023 Etruscan Studies"]
+
+  - name: "Tarquinia Ara della Regina and Other Sanctuaries Votive Terracottas"
+    description: "Major Etruscan center with long sequence of figurine production"
+    category: "Etruscan urban sanctuary"
+    region: "Southern Etruria (Lazio)"
+    chronology: "650-270 BCE"
+    key_publications: ["Bagnasco Gianni & Biella 2019-2022 Studi Etruschi"]
+
+  - name: "Capua (Santa Maria Capua Vetere) Fondo Patturelli Votives"
+    description: "Campanian Etruscan/Greek/Indigenous mixed assemblages"
+    category: "Etruscan/Campanian sanctuary"
+    region: "Campania"
+    chronology: "550-300 BCE"
+    key_publications: ["Ciarallo & De Caro 2019 Atti Accademia Lincei"]
+
+  - name: "Roselle (Rusellae) Urban Sanctuary Votive Figurines"
+    description: "Northern Etruscan city with local production evidence"
+    category: "Etruscan urban sanctuary"
+    region: "Northern Etruria (Tuscany)"
+    chronology: "600-300 BCE"
+    key_publications: ["Menchelli 2021 Archaeologia Classica"]
+
+  - name: "Daunia Indigenous Sanctuaries (Monte Saraceno, Ordona) Terracottas"
+    description: "Apulian indigenous production with Greek colonial contact"
+    category: "Indigenous sanctuary"
+    region: "Apulia (Puglia)"
+    chronology: "550-300 BCE"
+    key_publications: ["Volpe & Disantarosa 2017-2023 MEFRA"]
+
+  - name: "Himera Sanctuary of Athena Votive Terracottas"
+    description: "Greek colonial site with distinctive local production"
+    category: "Greek colonial sanctuary"
+    region: "Sicily (Magna Graecia)"
+    chronology: "550-409 BCE"
+    key_publications: ["Vassallo & Palermo 2019-2024 Sicilia Archeologica"]
+
+  - name: "Selinunte Malophoros Sanctuary Figurine Corpus"
+    description: "Major Greek colonial sanctuary with extensive figurine corpus"
+    category: "Greek colonial sanctuary"
+    region: "Sicily (Magna Graecia)"
+    chronology: "550-409 BCE"
+    key_publications: ["Marconi & Clemente 2020-2023 Monumenti Antichi"]
+
+  - name: "Morgantina Sanctuaries of Demeter and Kore Votive Terracottas"
+    description: "Hellenistic period but with earlier deposits showing cultural mixing"
+    category: "Greek/Indigenous sanctuary"
+    region: "Central Sicily"
+    chronology: "550-211 BCE"
+    key_publications: ["Bell & Wilson 2021 Hesperia Supplements"]
+
+  - name: "Corpus Vasorum Antiquorum (CVA) Italy Volumes - Figurines"
+    description: "Systematic publication of figured terracottas in Italian museums"
+    category: "Corpus/Reference"
+    region: "All Italy"
+    chronology: "625-27 BCE"
+    key_publications: ["CVA Italy volumes 2015-2026 (Villa Giulia, Florence, Naples, Reggio Calabria, Syracuse, Agrigento)"]
+
+  - name: "LIMC Italia Supplements"
+    description: "Iconographic reference for diffusion of mythological types"
+    category: "Iconographic reference"
+    region: "All Italy"
+    chronology: "625-27 BCE"
+    key_publications: ["LIMC supplements 2018-2024"]
+
+  - name: "M/OTHERING Database (Pedrucci, Fernandes & Cocozza 2025)"
+    description: "Open-access database of terracotta votive figurines representing adults with subadults from ancient Italy, enabling quantitative analysis of iconographic transmission and workshop connections"
+    category: "Digital database"
+    region: "All Italy"
+    chronology: "625-27 BCE"
+    key_publications: ["Pedrucci et al. 2025 JOAD DOI:10.5334/joad.163"]
+
+  - name: "Hoffmann (2023) Between Deity and Dedicator"
+    description: "Comprehensive monograph on Greek votive terracottas with extensive Italian material, theorizing figurine agency and dedicator-deity relationships"
+    category: "Theoretical monograph"
+    region: "Greek Italy / Magna Graecia"
+    chronology: "625-27 BCE"
+    key_publications: ["Hoffmann 2023 De Gruyter DOI:10.1515/9783110782345"]
+
+  - name: "Volsinii (Bolsena) Sanctuary of Turan Votive Figurines"
+    description: "Newly excavated sanctuary with distinctive figurine types showing northern Etrurian production traditions"
+    category: "Etruscan sanctuary"
+    region: "Northern Etruria (Lazio/Tuscany border)"
+    chronology: "500-270 BCE"
+    key_publications: ["Bagnasco Gianni 2023 Studi Etruschi"]
+
+  - name: "Digital Corpus of Etruscan Votive Figurines (Pedrucci et al. 2024-2026)"
+    description: "Born-digital, open-access database with 3D models, fabric data, and Linked Open Data connections to CVA, LIMC, and Pleiades"
+    category: "Digital database"
+    region: "Etruria"
+    chronology: "625-270 BCE"
+    key_publications: ["Open Context / FAIMS"]
+
+  - name: "Anatomical Votives in Central Italy Database (Martelli 2023)"
+    description: "Systematic database of anatomical votives (uterus, eyes, limbs) showing diffusion of healing cults from Greek to Etruscan to Latin contexts"
+    category: "Specialized database"
+    region: "Central Italy (Etruria, Latium)"
+    chronology: "400-50 BCE"
+    key_publications: ["Martelli 2023 PBSR"]
+
+  - name: "Rider Figurines in Archaic Italy (Iozzo 2021)"
+    description: "Analysis of equestrian figurines as markers of aristocratic ideology diffusion across Etruscan, Greek, and Indigenous elites"
+    category: "Typological study"
+    region: "All Italy"
+    chronology: "600-450 BCE"
+    key_publications: ["Iozzo 2021 Etruscan Studies"]
+
+  - name: "Kouros/Kore Figurines in Magna Graecia (Degrassi 2022)"
+    description: "Study of how Greek kouros/kore figurine types were adapted in colonial contexts, with mold-link analysis"
+    category: "Typological study"
+    region: "Magna Graecia (South Italy, Sicily)"
+    chronology: "550-400 BCE"
+    key_publications: ["Degrassi 2022 Magna Grecia"]
+
+  - name: "Mold-Link Analysis Across Etruria and Latium GIS (Pedrucci & Kansa 2024)"
+    description: "Innovative digital methodology mapping shared molds across sites to reconstruct artisan mobility and workshop networks"
+    category: "Methodological study"
+    region: "Etruria, Latium"
+    chronology: "600-300 BCE"
+    key_publications: ["Pedrucci & Kansa 2024 JAMT DOI:10.1007/s10816-024-09567-8"]
+
+  - name: "Fabric Analysis NAA/Petrography Veii-Caere-Tarquinia (Gliozzo et al. 2020)"
+    description: "Major archaeometric study defining chemical and mineralogical reference groups for southern Etrurian production centers"
+    category: "Archaeometric study"
+    region: "Southern Etruria"
+    chronology: "600-400 BCE"
+    key_publications: ["Gliozzo et al. 2020 Archaeometry DOI:10.1111/arre.12543"]
+
+  - name: "Bell (2022) Archaeology of Etruscan Society - Votive Religion Chapters"
+    description: "Synthetic work integrating votive figurines into broader social frameworks, with network analysis of sanctuary systems"
+    category: "Synthetic monograph"
+    region: "Etruria"
+    chronology: "625-270 BCE"
+    key_publications: ["Bell 2022 Routledge"]
+
+  - name: "Winter (2024) Crafting Etruscan Identity: Coroplastic Production"
+    description: "Theoretical article using practice theory to analyze coroplastic workshops as sites of identity negotiation and technological transmission"
+    category: "Theoretical article"
+    region: "Etruria"
+    chronology: "600-300 BCE"
+    key_publications: ["Winter 2024 AJA"]
+
+  - name: "Etruscan Studies Journal (2020-2026)"
+    description: "Key journal for recent Etruscan votive figurine publications"
+    category: "Journal venue"
+    region: "Etruria"
+    chronology: "625-270 BCE"
+    key_publications: ["Multiple articles 2020-2026"]
+
+  - name: "Papers of the British School at Rome (2020-2025)"
+    description: "Key journal for Central Italian votive figurine publications including Satricum"
+    category: "Journal venue"
+    region: "Central Italy"
+    chronology: "625-270 BCE"
+    key_publications: ["Volumes 88-93"]
+
+  - name: "Studi Etruschi Journal (2020-2024)"
+    description: "Primary Italian journal for Etruscan votive figurine studies"
+    category: "Journal venue"
+    region: "Etruria"
+    chronology: "625-270 BCE"
+    key_publications: ["Volumes 78-85"]
+
+  - name: "Archeologia Classica Journal (2019-2024)"
+    description: "Major Italian journal for Classical and Etruscan archaeology including votive figurines"
+    category: "Journal venue"
+    region: "All Italy"
+    chronology: "625-270 BCE"
+    key_publications: ["Volumes 70-75"]
+
+  - name: "Magna Grecia Journal (2020-2024)"
+    description: "Specialized journal for Magna Graecia votive figurine studies"
+    category: "Journal venue"
+    region: "Magna Graecia"
+    chronology: "625-270 BCE"
+    key_publications: ["Multiple volumes"]
+
+  - name: "Rivista di Archeologia (2020-2024)"
+    description: "Italian archaeological journal with votive figurine publications"
+    category: "Journal venue"
+    region: "All Italy"
+    chronology: "625-270 BCE"
+    key_publications: ["Volumes 44-48"]
+
+  - name: "Monumenti Antichi (2020-2023)"
+    description: "Journal publishing definitive Selinunte Malophoros figurine corpus"
+    category: "Journal venue"
+    region: "Sicily"
+    chronology: "550-409 BCE"
+    key_publications: ["Marconi & Clemente 2020-2023"]
+
+  - name: "Sicilia Archeologica (2019-2024)"
+    description: "Regional journal for Sicilian votive figurine publications"
+    category: "Journal venue"
+    region: "Sicily"
+    chronology: "625-270 BCE"
+    key_publications: ["Multiple volumes"]
+
+  - name: "MEFRA - Mélanges École française de Rome (2017-2023)"
+    description: "Journal for Daunia/Apulian indigenous votive figurine studies"
+    category: "Journal venue"
+    region: "Apulia"
+    chronology: "550-300 BCE"
+    key_publications: ["Volpe & Disantarosa 2017-2023"]
+
+  - name: "Atti della Accademia Nazionale dei Lincei (2019)"
+    description: "Prestigious Italian academy publication for Capua Fondo Patturelli re-publication"
+    category: "Journal venue"
+    region: "Campania"
+    chronology: "550-300 BCE"
+    key_publications: ["Ciarallo & De Caro 2019"]
+
+  - name: "Hesperia Supplements (2021)"
+    description: "Morgantina votive terracotta definitive publication"
+    category: "Monograph series"
+    region: "Sicily"
+    chronology: "550-211 BCE"
+    key_publications: ["Bell & Wilson 2021"]
+
+  - name: "Journal of Archaeological Science: Reports (2020-2025)"
+    description: "Paestum 3D analysis and morphometric studies"
+    category: "Journal venue"
+    region: "Campania"
+    chronology: "550-270 BCE"
+    key_publications: ["Zuchtriegel & Tronchin 2020-2025"]
+
+  - name: "Journal of Archaeological Method and Theory (2024)"
+    description: "Mold-link GIS methodology publication"
+    category: "Journal venue"
+    region: "Etruria, Latium"
+    chronology: "600-300 BCE"
+    key_publications: ["Pedrucci & Kansa 2024"]
+
+  - name: "Archaeometry (2020)"
+    description: "Fabric analysis NAA/petrography for southern Etruria"
+    category: "Journal venue"
+    region: "Southern Etruria"
+    chronology: "600-400 BCE"
+    key_publications: ["Gliozzo et al. 2020"]
+
+  - name: "American Journal of Archaeology (2024)"
+    description: "Winter practice theory article on Etruscan coroplastic production"
+    category: "Journal venue"
+    region: "Etruria"
+    chronology: "600-300 BCE"
+    key_publications: ["Winter 2024"]
+
+  - name: "Notiziario Soprintendenza Archeologica Toscana (2021)"
+    description: "Vetulonia Piazza del Duomo deposits publication"
+    category: "Journal venue"
+    region: "Northern Etruria"
+    chronology: "650-450 BCE"
+    key_publications: ["Michetti 2021"]
+
+  - name: "Annali Scuola Normale Superiore di Pisa (2016-2022)"
+    description: "Francavilla Marittima comprehensive re-study"
+    category: "Journal venue"
+    region: "Calabria"
+    chronology: "700-400 BCE"
+    key_publications: ["Kleibrink et al. 2016-2022"]
+
+  - name: "UT Austin Monographs - Institute of Classical Archaeology (2021)"
+    description: "Metaponto Hera Sanctuary definitive publication"
+    category: "Monograph series"
+    region: "Basilicata"
+    chronology: "550-300 BCE"
+    key_publications: ["Carter et al. 2021"]
+
+execution:
+  batch_size: 5
+  items_per_agent: 10
+  output_dir: "./results"

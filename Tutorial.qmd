@@ -1,5 +1,5 @@
 ---
-title: "Network Analysis Tutorial"
+title: "Random Forest Tutorial"
 author: "Ariana Conrad"
 format: gfm
 ---
@@ -7,140 +7,122 @@ format: gfm
 
 ## Introduction
 Tutorial citation: 
-Sadler, J. (2026). Networks in R. Digital History Methods. https://jessesadler.github.io/vt5444s26/resources/networks.html
+Evaluate your model with resampling. tidymodels. https://www.tidymodels.org/start/resampling/
 
 Peer-reviewed archaeological publication:
-- Ostborn (2015) uses social analysis to examine the diffusion of fired bricks in Hellenistic Europe and found that there were cultural clusters
--There was one or more causal processes responsible for the diffusion of fired bricks
-- Network analysis was used to prove whether the geographical distribution/diffusion was statistically significant, as well as to view the degree of homogenization
+Segarra, Joel, and Jose Luis Araus. 2026. “Spatial Patterns of Early Neolithic Expansion in the North-Eastern Iberian Peninsula, Western Mediterranean: A Landscape and Environmental Machine Learning Approach.” Journal of Archaeological Science, Reports 72 (June). Elsevier Ltd. doi:10.1016/j.jasrep.2026.105783.
 
 ## Tutorial
 
 ```{r}
-library(igraph)
-library(tidygraph)
-library(ggraph)
-library(tidyverse)
-library(dplyr)
+library(tidymodels)
+library(modeldata)
+library(kableExtra)
+library(ranger)
 
-#data frame of nodes
-tibble(id = 1:4)
-node_list <- tibble(id = 1:4,
-                    name = LETTERS[1:4],
-                    university = c("VT", "JMU", "UVA", "GMU"))
+data(cells, package = "modeldata")
+cells
 
-#data frame of node pairs
-tibble(from = c(1, 2, 2, 3, 4),
-       to = c(2, 3, 4, 2, 1))
-edge_list <- tibble(from = c(1, 2, 2, 3, 4),
-                    to = c(2, 3, 4, 2, 1),
-                    type = c("History", "English", "Art History", "History", "English"))
+cells |> 
+  count(class) |> 
+  mutate(prop = n/sum(n))
 
 ```
-
-The code chunk above loads in the packages that will be used and sets up a network type of data, which consists of two related structures: the edge list and the node list. The edge list consists of at least two columns that provide attributes to the edges. The node list includes all of the unique nodes in the graph.
 
 
 ```{r}
-#Creating network objects
+#| label: Data Splitting
 
-#Create a tbl_graph with tidygraph
-tbl_graph(nodes = node_list, edges = edge_list, directed = FALSE)
+set.seed(123)
+cell_split <- initial_split(cells |> select(-case), 
+                            strata = class)
 
+cell_train <- training(cell_split)
+cell_test  <- testing(cell_split)
+nrow(cell_train)
+nrow(cell_train)/nrow(cells)
 
-# Create an igraph object
-graph_from_data_frame(d = edge_list, vertices = node_list, directed = FALSE)
+# training set proportions by class
+cell_train |> 
+  count(class) |> 
+  mutate(prop = n/sum(n))
 
-
-#Create a tidygraph object through igraph
-network <- graph_from_data_frame(d = edge_list,
-                                 vertices = node_list,
-                                 directed = FALSE) |>
-  as_tbl_graph()
+# test set proportions by class
+cell_test |> 
+  count(class) |> 
+  mutate(prop = n/sum(n))
 
 ```
-
-These are three different ways to create network objects, but "graph_from_data_frame" is better to use with larger graphs.The tbl_graph objects prints out as two data frames, but the igraph object gives an overview of the graph.
 
 
 ```{r}
-#Summary of the graph
-
-# 1. Size
-gorder(network)
-
-# 2. Density (0-1)
-edge_density(network)
-
-# 3. Components: only one, all nodes have at least one edge
-count_components(network)
-
-# 4. Diameter
-diameter(network)
-
-# 5. Clustering coefficient (0-1)
-transitivity(network)
+rf_mod <- 
+  rand_forest(trees = 1000) |> 
+  set_engine("ranger") |> 
+  set_mode("classification")
 
 ```
-
-The code above shows what information can be retrieved from the graph as a summary. This summary describes the basic structure of the graph.
 
 
 ```{r}
-#Calculate node properties
+#| label: Fitting the model without resampling
 
-network |> 
-  mutate(centrality = centrality_degree())
+set.seed(234)
+rf_fit <- 
+  rf_mod |> 
+  fit(class ~ ., data = cell_train)
 
-network |>
-  activate(edges) |>
-  filter(type == "History")
+rf_training_pred <- 
+  predict(rf_fit, cell_train) |> 
+  bind_cols(predict(rf_fit, cell_train, type = "prob")) |> 
+  # Add the true outcome data back in
+  bind_cols(cell_train |> 
+              select(class))
 
-#Visualize the graph with ggraph
+rf_training_pred |>                # training set predictions
+  roc_auc(truth = class, .pred_PS)
 
-set.seed(9528)
+rf_training_pred |>                # training set predictions
+  accuracy(truth = class, .pred_class)
 
-ggraph(network, layout = "nicely") + 
-  geom_edge_link() + 
-  geom_node_point() + 
-  theme_graph()
+rf_testing_pred <- 
+  predict(rf_fit, cell_test) |> 
+  bind_cols(predict(rf_fit, cell_test, type = "prob")) |> 
+  bind_cols(cell_test |> select(class))
 
+rf_testing_pred |>                   # test set predictions
+  roc_auc(truth = class, .pred_PS)
+
+rf_testing_pred |>                   # test set predictions
+  accuracy(truth = class, .pred_class)
 ```
-
-Centrality_degree() is then used to calculate the degree and strength of the nodes, which is only one of the many possible ways of calculation to understand the nodes/edges. The activate() function alters the edge data. The data is then visualized with a graph style without a x-axis or y-axis.
 
 
 ```{r}
-#Visualize the graph with igraph
+#| label: Fitting the model with resampling
 
-set.seed(5493)
+set.seed(345)
+folds <- vfold_cv(cell_train, v = 10)
+folds
 
-network |> 
-  mutate(centrality = centrality_degree()) |>
-  ggraph(layout = "kk") + 
-  geom_edge_link(aes(color = type),
-                 linewidth = 2) + 
-  geom_node_point(aes(size = centrality)) + 
-  geom_node_text(aes(label = university), repel = TRUE) + 
-  scale_edge_color_brewer(palette = "Dark2") + 
-  labs(size = "Degree Centrality",
-       edge_color = "Discipline") + 
-  theme_graph(base_size = 16)
+rf_wf <- 
+  workflow() |>
+  add_model(rf_mod) |>
+  add_formula(class ~ .)
+
+set.seed(456)
+rf_fit_rs <- 
+  rf_wf |> 
+  fit_resamples(folds)
+
+collect_metrics(rf_fit_rs)
 
 ```
-
-Additional details are then added to the graph from the attribute data, which allows for scaling of the edges. This provides another example of how the data can be visualized.
 
 
 ## How this method works
 
-1. Columns that provide attributes are included in the edge list and columns with unique nodes are added to the node list. Characteristics and properties of the nodes and edges may also be included.
 
-2. Network analysis examines the relationships between nodes (entities, e.g., an artifact) and edges (connections). There is a visual output of a network graph, as well as numeric metrics that help describe structure, connectivity, and importance.
-
-3. Network analysis used in this context would be considered unsupervised.
-
-4. The tutorial gather a 5 numeric summary of the graph before calculating the node properties and visualizing the graph.
 
 ## My data
 
@@ -152,17 +134,16 @@ glimpse(m_othering_14_04_2025)
 
 There are 928 rows and 43 columns and one row of the dataset represents one archaeological site.
 
-For my dataset, the node list would include the settlement column that provides the location the artifacts were found and the edge list could include: the number of items, adults position, subadults position, breastfeeding, signs of care toward the subadult, body contact between adults and subadults, or the subadult clothes.
+This method was chosen to compare the importance of features with the prediction of the historical region of the terracotta votive figurines. The inputs are the historical region and the features including the positions/clothes of the subadult, signs of care towards the subadult, and contact with the subadult from the adult. The output is the out-of-bag accuracy and a feature importance (Gini)  plot. A risk to the model’s result is the difference in the number of votive figurines per historical region.
 
 
 ## What would change for my archaeological data
 
-I would need to remove any data points that are NA. I hope removing any NA in the dataset would not removed too many rows. Without using AI, an archaeologist would take note of the features seen on the votive and examine how the features vary between different regions, as well as research whether the found differences relate to the culture of that area.
 
 
 ## References
+Evaluate your model with resampling. tidymodels. https://www.tidymodels.org/start/resampling/
 
-Sadler, J. (2026). Networks in R. Digital History Methods. https://jessesadler.github.io/vt5444s26/resources/networks.html
+Segarra, Joel, and Jose Luis Araus. 2026. “Spatial Patterns of Early Neolithic Expansion in the North-Eastern Iberian Peninsula, Western Mediterranean: A Landscape and Environmental Machine Learning Approach.” Journal of Archaeological Science, Reports 72 (June). Elsevier Ltd. doi:10.1016/j.jasrep.2026.105783.
 
-Ostborn, P., Gerding, H. (2015). The diffusion of fired bricks in Hellenistic Europe : a similarity network analysis. Journal of archaeological method and theory, 22(1), 306-344. 
 

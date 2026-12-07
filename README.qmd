@@ -1,5 +1,5 @@
 ---
-title: "Votive Figurines Dataset Analysis"
+title: "Mothering Features of Terracotta Votive Figurines: Ancient Italy"
 author: "Ariana Conrad"
 format: gfm
 ---
@@ -7,11 +7,11 @@ format: gfm
 
 ## Hypothesis
 
-1- The terracotta votive figurines differ by historical region in the positions and clothes of the subadult, as well the signs of care towards the subadult and the contact with the subadult from the adult.
+Hypothesis: The terracotta votive figurines differ by historical region in the positions and clothes of the subadult, as well the signs of care towards the subadult and the contact with the subadult from the adult.
 
-2- There are no distinct differences with positions and the clothes of the subadult, nor with the signs of care towards the subadult and the contact with the subadult from the adult by the historical region of the terracotta votive figurines.
+Null Hypothesis: There are no distinct differences with positions and the clothes of the subadult, nor with the signs of care towards the subadult and the contact with the subadult from the adult by the historical region of the terracotta votive figurines.
 
-3-  There are some distinct differences with positions and the clothes of the subadult, but not with the signs of care towards the subadult and the contact with the subadult from the adult by the historical region of the terracotta votive figurines. 
+Alternate Hypothesis:  There are some distinct differences with positions and the clothes of the subadult, but not with the signs of care towards the subadult and the contact with the subadult from the adult by the historical region of the terracotta votive figurines. 
 
 
 ## Variables
@@ -19,15 +19,23 @@ format: gfm
 ```{r}
 library(dplyr)
 library(ggplot2)
-votive_Figurines <- readxl::read_excel("data/m_othering_14_04_2025.xlsx")  
+
+votive_Figurines <- readxl::read_excel("data/m_othering_14_04_2025.xlsx") |>
+   uncount(`Number of Items`)
+
 Variable_data <- votive_Figurines |> slice_head(n = 5) |>
     select(c(-`Modern administrative region`, -`Manufacturing Technique`, -`Exact Location?`, -Latitude, -Longitude, -`Estimated Unc. Radius (km)`, -Site, -`Context Description`, -`Sacred Place Location`, -`Presence of Water?`, -`Buried Person`, -`Additional Votives Related to Motherhood/Childhood`, -`Typology (Pedrucci 2021; 2022)`, -`Sub-Typology (Pedrucci 2021; 2022)`, -`Reported Max. Height (cm)`, -`Complete Object?`, `Number of Subadults`)) 
+
+groups_data <- votive_Figurines |>
+  group_by(`Historical region`) |>
+  summarise(TotalValue1 = n())
+
 
 ```
 
 The grouping variables of the data includes the historical region and settlement. Input variables of the data includes the adults' position, subadults position, signs of care towards the subadult, breastfeeding, and the subadults' clothes. The weakest link of the data would probably be the difference of counts of the terracotta votive figurines since there are a lot more counts for some historical regions than others.
 
-##A first look without machine learning
+## A first look without machine learning
 
 ```{r}
 #| label: fig-bar-region-count
@@ -35,8 +43,9 @@ The grouping variables of the data includes the historical region and settlement
 
 
 set.seed(459)
-votive_Figurines |> ggplot(aes(y = `Number of Items`, x = `Historical region`)) +
-  geom_col(fill= "maroon") +
+votive_Figurines |>
+  ggplot(aes( x = `Historical region`)) +
+  geom_bar(fill= "maroon") +
   labs(title = "Counts of Votive Figurines by Historical Region",
        y = "Counts",
        x = "Historical Region") +
@@ -44,17 +53,153 @@ votive_Figurines |> ggplot(aes(y = `Number of Items`, x = `Historical region`)) 
 ```
 
 
-##Predictions 
+```{r}
+votive_Figurines |> 
+  summarise(n_figurines = n(), .by = `Subadults' Position`) |> 
+  ggplot(aes(x = reorder(`Subadults' Position` , n_figurines),
+             y =  n_figurines)) +
+#  facet_wrap(~`Historical region`) +
+  geom_col(fill= "maroon") +
+  coord_flip() +
+  theme_minimal()
+```
 
-1- My expected outcome would look like a network analysis plot showing the relationship/connections between variables.
-
-2- My benchmark will be a settlement-stratified permutation null benchmark, which will evaluate observed spacial patterns while taking confounding variables into account.
 
 
-If my hypothesis is right, the output will look like there are significant differences in features of the terracotta votive figurines between regions and the benchmark will show the data significantly different from the null model.
+## Predictions 
 
-If my null hypothesis is right, the output will look like there are not significant differences in features of the terracotta votive figurines between regions and the benchmark will show the data similar to the null model.
+If my hypothesis is right, the output will look like a Gini feature importance plot with high Gini values of the features and the benchmark will show show the permutation test with a p–value under 0.05
 
-If my alternative explanation is right, the output will look like there are some differences in features, but not all features, of the terracotta votive figurines between regions and the benchmark will show the data on the far-left or far-right tails of the sampling distribution.
+If my null hypothesis is right, the output will look like Gini feature importance plot with low Gini values of the features and the benchmark will show the permutation test with a p–value over 0.05
+
+If my alternative explanation is right, the output will look like Gini feature importance plot with high and low Gini values of the features and the benchmark will show permutation test with a p–value under 0.05
+
+
+## Methods
+
+I will use a supervised learning method called random forest with the R packages: tidymodels and randomForest. Segarra (2026) also uses random forest to explore the orographic and environmental factors associated with the establishments of Neolithic settlements to answer the question of how environmental and topographic conditions influenced the Early Neolithic expansion into north-eastern Iberian.
+
+The dataset that will be used is listed here: Pedrucci, Giulia, Ricardo Fernandes, Carlo Cocozza. 2025. "M/OTHERING: A Database of Terracotta Votive Figurines Representing Adults with Subadults from Ancient Italy." Journal of open archaeology data 13: 14. https://doi.org/10.5334/joad.163
+
+The inputs are the historical region and the features including the positions/clothes of the subadult, signs of care towards the subadult, and contact with the subadult from the adult. The data will be split into the training and testing data. A permutation test will then be preformed as a benchmark metric. 
+
+
+## Results
+
+```{r}
+library(tidyverse)
+library(tidymodels)
+library(randomForest)
+library(parsnip)
+tidymodels_prefer()
+
+Clean_figurines <- votive_Figurines |>
+  select(c(`Historical region`, 
+           `Adults' Position`, 
+           `Subadults' Position`, 
+           `Signs of Care toward the Subadults?`,
+           `Body Contact between Adults and Subadults?`,
+           `Subadult Clothes`)) |>
+  drop_na() |> 
+  mutate(`Historical region` = as.factor(`Historical region` ))
+
+```
+
+```{r}
+#|label: Split-the-Data
+
+set.seed(459)
+figurines_split <- initial_split(Clean_figurines, prop = 0.8, strata = `Historical region`)
+figurines_train <- training(figurines_split)
+figurines_test <-  testing(figurines_split)
+```
+
+```{r}
+#|label: Baseline
+
+clas_props <-
+figurines_train |>
+  count(`Historical region`) |>
+  mutate(prop = n / sum(n))
+
+baseline_accuracy <- round(max(clas_props$prop), 2)
+
+```
+
+```{r}
+#|lable: Random-Forest
+
+rf_spec <-
+  rand_forest(mtry = 3, trees = 500) |>
+  set_engine("ranger") |>
+  set_mode("classification")
+
+set.seed(459)
+rf_one <- rf_spec |>
+  fit(`Historical region` ~ ., 
+      data = figurines_train)
+
+rf_engine <- extract_fit_engine(rf_one)
+```
+
+```{r}
+rf_training_pred <- 
+  predict(rf_one, figurines_train) |> 
+  bind_cols(predict(rf_one, 
+                    figurines_train, 
+                    type = "prob")) |> 
+  # Add the true outcome data back in
+  bind_cols(figurines_train) |> 
+  select(`Historical region`)
+
+rf_training_pred |>                # training set predictions
+  roc_auc(truth = `Historical region`)
+
+rf_training_pred |>                # training set predictions
+  accuracy(truth = class, .pred_class)
+
+rf_testing_pred <- 
+  predict(rf_fit, cell_test) |> 
+  bind_cols(predict(rf_fit, cell_test, type = "prob")) |> 
+  bind_cols(cell_test |> select(class))
+
+rf_testing_pred |>                   # test set predictions
+  roc_auc(truth = class, .pred_PS)
+
+rf_testing_pred |>                   # test set predictions
+  accuracy(truth = class, .pred_class)
+```
+
+
+
+```{r}
+#|label: fig-feature-importance
+#|fig-cap: "text here"
+
+importance(rf_engine) |>
+  as.data.frame() |>
+  rownames_to_column("feature") |>
+  select(feature, MeanDecreaseGini) |>
+  mutate(feature = fct_reorder(feature, MeanDecreaseGini)) |>
+  ggplot(aes(x = feature, y = MeanDecreaseGini, fill = MeanDecreaseGini)) +
+  geom_col() +
+  coord_flip() +
+  scale_fill_viridis_c() +
+  labs(
+    title = "Feature Importance (Gini)",
+    x = "Feature",
+    y = "Mean decrease in Gini",
+    fill = "Mean decrease\nin Gini"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+#|label: Benchmark-Result
+
+
+```
+
+text here
 
 

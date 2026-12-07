@@ -1,0 +1,708 @@
+fields:
+  Basic Bibliographic:
+  - name: citation_key
+    description: Unique citation identifier (e.g., author-year, or database ID)
+    detail_level: brief
+    required: true
+  - name: authors
+    description: Full author list as published
+    detail_level: brief
+    required: true
+  - name: year
+    description: Publication year
+    detail_level: brief
+    required: true
+    type: integer
+  - name: title
+    description: Full publication title
+    detail_level: brief
+    required: true
+  - name: journal_volume
+    description: Journal name, volume, issue, pages
+    detail_level: brief
+  - name: doi_isbn
+    description: DOI, ISBN, or other persistent identifier
+    detail_level: brief
+  - name: digital_object_identifier
+    description: Persistent identifier (DOI/ARK/Handle) for Linked Open Data integration
+    detail_level: moderate
+  - name: open_access_status
+    description: 'Publication access level: gold OA, green OA, hybrid, closed'
+    detail_level: moderate
+    values: &id001
+    - gold OA
+    - green OA
+    - hybrid
+    - closed
+  - name: digital_repository_entry
+    description: Entry in major digital corpora (M/OTHERING, Digital Corpus, CVA Online,
+      LIMC Online, Arachne, Open Context)
+    detail_level: moderate
+  Site/Context:
+  - name: site_name
+    description: Archaeological site name (standardized)
+    detail_level: brief
+    required: true
+  - name: region
+    description: Modern region/province
+    detail_level: brief
+    required: true
+  - name: cultural_affiliation
+    description: Cultural/ethnic affiliation of the sanctuary/community
+    detail_level: brief
+    required: true
+    values: &id002
+    - Etruscan
+    - Greek
+    - Indigenous
+    - Latin
+    - Faliscan
+    - Campanian
+    - Mixed
+    - Other
+  - name: sanctuary_type
+    description: Type of sanctuary context
+    detail_level: moderate
+    values: &id003
+    - urban
+    - extra-urban
+    - border
+    - healing
+    - oracular
+    - domestic
+    - unknown
+  - name: deposit_type
+    description: Type of votive deposit
+    detail_level: moderate
+    values: &id004
+    - votive pit
+    - favissa
+    - sanctuary fill
+    - ritual closure
+    - demolition fill
+    - secondary redeposition
+    - surface scatter
+    - unknown
+  - name: deposit_formation_process
+    description: Stratigraphic/formation classification for chronological interpretation
+    detail_level: detailed
+    values: &id005
+    - primary votive deposition
+    - secondary redeposition
+    - favissa clearance
+    - ritual closure
+    - demolition fill
+    - mixed
+  - name: chronology_start
+    description: Earliest date of deposit/assemblage (BCE)
+    detail_level: brief
+    required: true
+    type: integer
+  - name: chronology_end
+    description: Latest date of deposit/assemblage (BCE)
+    detail_level: brief
+    required: true
+    type: integer
+  - name: chronological_precision
+    description: Granularity of dating
+    detail_level: moderate
+    values: &id006
+    - absolute
+    - narrow relative (<25 years)
+    - broad relative (50-100 years)
+    - generic period
+  - name: chronological_model_type
+    description: Method used for chronological modeling
+    detail_level: detailed
+    values: &id007
+    - Bayesian phase modeling
+    - seriation
+    - stylistic sequencing
+    - stratigraphic succession
+    - absolute dates only
+  - name: excavation_year
+    description: Year(s) of excavation
+    detail_level: brief
+  - name: excavator
+    description: Excavator or project director
+    detail_level: brief
+  - name: sanctuary_hierarchy_level
+    description: Regional/national/local classification of sanctuary importance
+    detail_level: moderate
+    values: &id008
+    - international
+    - regional
+    - local
+    - micro-regional
+    - unknown
+  - name: spatial_analysis_of_deposits
+    description: Whether intra-sanctuary spatial patterning is analyzed
+    detail_level: moderate
+    type: boolean
+  - name: linked_open_data_uris
+    description: URIs connecting to Pleiades, Nomisma, AAT, PeriodO, Wikidata
+    detail_level: detailed
+  Material/Typology:
+  - name: figurine_type
+    description: Functional/typological category
+    detail_level: brief
+    required: true
+    values: &id009
+    - anatomical
+    - deity
+    - animal
+    - rider
+    - kouros/kore
+    - standing figure
+    - seated figure
+    - group
+    - plaque/pinakion
+    - mask
+    - protome
+    - other
+  - name: production_technique
+    description: Manufacturing technique
+    detail_level: moderate
+    values: &id010
+    - mold-made
+    - hand-modeled
+    - combined
+    - wheel-made
+    - slip-cast
+    - unknown
+  - name: fabric_analysis
+    description: Fabric description, inclusions, firing atmosphere
+    detail_level: detailed
+  - name: dimensions
+    description: Height, width, depth in cm
+    detail_level: moderate
+  - name: preservation_state
+    description: Completeness and condition
+    detail_level: moderate
+    values: &id011
+    - complete
+    - near complete
+    - fragmentary (head)
+    - fragmentary (body)
+    - fragmentary (limbs)
+    - highly fragmentary
+  - name: archaeometric_dataset_doi
+    description: DOI linking to raw archaeometric data (NAA, XRF, petrography, TL)
+      in PANGAEA, Zenodo, tDAR
+    detail_level: detailed
+  - name: production_sequence_position
+    description: Position in production sequence from mold wear/morphometrics
+    detail_level: detailed
+    values: &id012
+    - prototype
+    - early generation
+    - mid generation
+    - late generation
+    - repair/recast
+    - unknown
+  Iconography:
+  - name: depicted_subject
+    description: Subject depicted (divinity, mortal, animal, body part, etc.)
+    detail_level: brief
+    required: true
+  - name: iconographic_type
+    description: Specific iconographic scheme/type name
+    detail_level: moderate
+  - name: iconographic_type_limc_code
+    description: LIMC code for depicted subject enabling cross-referential analysis
+    detail_level: moderate
+  - name: mythological_narrative
+    description: Mythological scene or narrative represented
+    detail_level: moderate
+  - name: attributes
+    description: Divine attributes or identifying attributes
+    detail_level: moderate
+  - name: gesture_iconographic_scheme
+    description: Gesture type and iconographic scheme
+    detail_level: detailed
+  - name: greek_model_identified
+    description: Whether a specific Greek model/prototype is identified
+    detail_level: moderate
+    type: boolean
+  - name: local_innovation
+    description: Evidence for local adaptation/innovation vs. direct copy
+    detail_level: detailed
+    type: boolean
+  Production/Distribution:
+  - name: workshop_attribution
+    description: Named workshop or production group attribution
+    detail_level: moderate
+  - name: workshop_attribution_confidence
+    description: Confidence level for workshop assignment
+    detail_level: moderate
+    values: &id013
+    - secure
+    - attributed
+    - probable
+    - possible
+    - anonymous
+  - name: local_vs_imported
+    description: Local production vs. import determination
+    detail_level: moderate
+    values: &id014
+    - local
+    - imported
+    - local imitation of import
+    - uncertain
+  - name: distribution_radius
+    description: Known distribution radius of type/workshop (km)
+    detail_level: detailed
+    type: number
+  - name: mold_family_id
+    description: Standardized identifier for mold-linked figurines across sites
+    detail_level: detailed
+  - name: mold_links
+    description: Sites sharing identical or related molds
+    detail_level: detailed
+  - name: stylistic_groups
+    description: Stylistic group or production series membership
+    detail_level: moderate
+  Migration/Diffusion Evidence:
+  - name: artisan_mobility_evidence
+    description: Evidence for artisan mobility (shared molds, fabrics, kiln tech,
+      epigraphy)
+    detail_level: detailed
+  - name: artisan_mobility_indicator_type
+    description: Typology of evidence for artisan mobility
+    detail_level: detailed
+    values: &id015
+    - shared molds
+    - shared fabric recipes
+    - shared iconographic innovations
+    - itinerant kiln technology
+    - epigraphic signatures
+    - multiple
+  - name: technological_transfer_indicators
+    description: Indicators of technological knowledge transfer
+    detail_level: detailed
+  - name: iconographic_transmission_pathways
+    description: Documented pathways of iconographic transmission
+    detail_level: detailed
+  - name: cultural_transmission_mode
+    description: Theoretical classification of diffusion mechanism
+    detail_level: detailed
+    values: &id016
+    - direct copying
+    - emulation
+    - stimulus diffusion
+    - selective adoption
+    - hybrid innovation
+    - resistance/adaptation
+  - name: cultural_contact_indicators
+    description: Material indicators of cross-cultural contact
+    detail_level: detailed
+  - name: network_analysis_metrics
+    description: Pre-calculated network measures for site in mold-link/iconographic
+      networks
+    detail_level: detailed
+  - name: network_centrality_metrics
+    description: Degree, betweenness, eigenvector centrality for sites in networks
+    detail_level: detailed
+  - name: comparative_corpus_included
+    description: Whether study systematically compares with external corpora for diffusion
+      claims
+    detail_level: moderate
+    type: boolean
+  - name: negative_evidence_documented
+    description: Whether absence of expected types/molds/iconographies is documented
+    detail_level: moderate
+    type: boolean
+  Theoretical/Interpretive:
+  - name: research_question_addressed
+    description: Primary research question(s) addressed by the publication
+    detail_level: moderate
+  - name: theoretical_framework
+    description: Explicit theoretical framework employed
+    detail_level: moderate
+  - name: theoretical_framework_explicit
+    description: Named theoretical approach
+    detail_level: detailed
+    values: &id017
+    - practice theory
+    - actor-network theory
+    - chaîne opératoire
+    - cultural transmission theory
+    - network analysis
+    - agency theory
+    - postcolonial theory
+    - feminist archaeology
+    - none explicit
+    - other
+  - name: migration_model_proposed
+    description: Migration model proposed (if any)
+    detail_level: detailed
+  - name: diffusion_mechanism_identified
+    description: Diffusion mechanism identified
+    detail_level: detailed
+  - name: key_conclusions
+    description: Key conclusions relevant to migration/diffusion
+    detail_level: detailed
+  - name: interdisciplinary_methods
+    description: Methods beyond traditional typology
+    detail_level: detailed
+    values: &id018
+    - archaeometry
+    - 3D morphometrics
+    - GIS network analysis
+    - database querying
+    - statistical modeling
+    - agent-based simulation
+    - residue analysis
+    - ancient DNA
+    - none
+    - other
+  Data Availability:
+  - name: museum_collection
+    description: Holding museum/institution
+    detail_level: brief
+  - name: publication_status
+    description: Published, in press, preliminary report, unpublished
+    detail_level: brief
+    values: &id019
+    - published
+    - in press
+    - preliminary report
+    - unpublished
+    - digital only
+  - name: digital_availability
+    description: Digital availability of data/images
+    detail_level: moderate
+  - name: 3d_model_availability
+    description: Whether 3D models exist with platform and resolution metadata
+    detail_level: moderate
+  - name: reanalysis_flag
+    description: Whether publication represents reanalysis of legacy data with new
+      methods
+    detail_level: moderate
+    type: boolean
+  - name: ethical_provenance_statement
+    description: Statement on collection history, legality, community engagement,
+      Indigenous stakeholder involvement
+    detail_level: moderate
+  Dedicator/Social Context:
+  - name: dedicator_demographics_inferred
+    description: Inferred dedicator categories from figurine types and context
+    detail_level: detailed
+    values: &id020
+    - elite
+    - non-elite
+    - women
+    - children
+    - foreigners
+    - healers
+    - multiple
+    - unknown
+uncertain:
+- workshop_attribution
+- mold_family_id
+- production_sequence_position
+- artisan_mobility_evidence
+- cultural_transmission_mode
+- network_centrality_metrics
+- dedicator_demographics_inferred
+- greek_model_identified
+- local_innovation
+- distribution_radius
+field_categories:
+- name: Basic Bibliographic
+  description: Core citation and identification metadata for each publication/artifact
+    record
+  fields:
+  - name: citation_key
+    description: Unique citation identifier (e.g., author-year, or database ID)
+    detail_level: brief
+    required: true
+  - name: authors
+    description: Full author list as published
+    detail_level: brief
+    required: true
+  - name: year
+    description: Publication year
+    detail_level: brief
+    required: true
+    type: integer
+  - name: title
+    description: Full publication title
+    detail_level: brief
+    required: true
+  - name: journal_volume
+    description: Journal name, volume, issue, pages
+    detail_level: brief
+  - name: doi_isbn
+    description: DOI, ISBN, or other persistent identifier
+    detail_level: brief
+  - name: digital_object_identifier
+    description: Persistent identifier (DOI/ARK/Handle) for Linked Open Data integration
+    detail_level: moderate
+  - name: open_access_status
+    description: 'Publication access level: gold OA, green OA, hybrid, closed'
+    detail_level: moderate
+    values: *id001
+  - name: digital_repository_entry
+    description: Entry in major digital corpora (M/OTHERING, Digital Corpus, CVA Online,
+      LIMC Online, Arachne, Open Context)
+    detail_level: moderate
+- name: Site/Context
+  description: Archaeological context and spatial/temporal metadata
+  fields:
+  - name: site_name
+    description: Archaeological site name (standardized)
+    detail_level: brief
+    required: true
+  - name: region
+    description: Modern region/province
+    detail_level: brief
+    required: true
+  - name: cultural_affiliation
+    description: Cultural/ethnic affiliation of the sanctuary/community
+    detail_level: brief
+    required: true
+    values: *id002
+  - name: sanctuary_type
+    description: Type of sanctuary context
+    detail_level: moderate
+    values: *id003
+  - name: deposit_type
+    description: Type of votive deposit
+    detail_level: moderate
+    values: *id004
+  - name: deposit_formation_process
+    description: Stratigraphic/formation classification for chronological interpretation
+    detail_level: detailed
+    values: *id005
+  - name: chronology_start
+    description: Earliest date of deposit/assemblage (BCE)
+    detail_level: brief
+    required: true
+    type: integer
+  - name: chronology_end
+    description: Latest date of deposit/assemblage (BCE)
+    detail_level: brief
+    required: true
+    type: integer
+  - name: chronological_precision
+    description: Granularity of dating
+    detail_level: moderate
+    values: *id006
+  - name: chronological_model_type
+    description: Method used for chronological modeling
+    detail_level: detailed
+    values: *id007
+  - name: excavation_year
+    description: Year(s) of excavation
+    detail_level: brief
+  - name: excavator
+    description: Excavator or project director
+    detail_level: brief
+  - name: sanctuary_hierarchy_level
+    description: Regional/national/local classification of sanctuary importance
+    detail_level: moderate
+    values: *id008
+  - name: spatial_analysis_of_deposits
+    description: Whether intra-sanctuary spatial patterning is analyzed
+    detail_level: moderate
+    type: boolean
+  - name: linked_open_data_uris
+    description: URIs connecting to Pleiades, Nomisma, AAT, PeriodO, Wikidata
+    detail_level: detailed
+- name: Material/Typology
+  description: Physical characteristics and typological classification
+  fields:
+  - name: figurine_type
+    description: Functional/typological category
+    detail_level: brief
+    required: true
+    values: *id009
+  - name: production_technique
+    description: Manufacturing technique
+    detail_level: moderate
+    values: *id010
+  - name: fabric_analysis
+    description: Fabric description, inclusions, firing atmosphere
+    detail_level: detailed
+  - name: dimensions
+    description: Height, width, depth in cm
+    detail_level: moderate
+  - name: preservation_state
+    description: Completeness and condition
+    detail_level: moderate
+    values: *id011
+  - name: archaeometric_dataset_doi
+    description: DOI linking to raw archaeometric data (NAA, XRF, petrography, TL)
+      in PANGAEA, Zenodo, tDAR
+    detail_level: detailed
+  - name: production_sequence_position
+    description: Position in production sequence from mold wear/morphometrics
+    detail_level: detailed
+    values: *id012
+- name: Iconography
+  description: Iconographic analysis and mythological content
+  fields:
+  - name: depicted_subject
+    description: Subject depicted (divinity, mortal, animal, body part, etc.)
+    detail_level: brief
+    required: true
+  - name: iconographic_type
+    description: Specific iconographic scheme/type name
+    detail_level: moderate
+  - name: iconographic_type_limc_code
+    description: LIMC code for depicted subject enabling cross-referential analysis
+    detail_level: moderate
+  - name: mythological_narrative
+    description: Mythological scene or narrative represented
+    detail_level: moderate
+  - name: attributes
+    description: Divine attributes or identifying attributes
+    detail_level: moderate
+  - name: gesture_iconographic_scheme
+    description: Gesture type and iconographic scheme
+    detail_level: detailed
+  - name: greek_model_identified
+    description: Whether a specific Greek model/prototype is identified
+    detail_level: moderate
+    type: boolean
+  - name: local_innovation
+    description: Evidence for local adaptation/innovation vs. direct copy
+    detail_level: detailed
+    type: boolean
+- name: Production/Distribution
+  description: Workshop attribution, production organization, and distribution networks
+  fields:
+  - name: workshop_attribution
+    description: Named workshop or production group attribution
+    detail_level: moderate
+  - name: workshop_attribution_confidence
+    description: Confidence level for workshop assignment
+    detail_level: moderate
+    values: *id013
+  - name: local_vs_imported
+    description: Local production vs. import determination
+    detail_level: moderate
+    values: *id014
+  - name: distribution_radius
+    description: Known distribution radius of type/workshop (km)
+    detail_level: detailed
+    type: number
+  - name: mold_family_id
+    description: Standardized identifier for mold-linked figurines across sites
+    detail_level: detailed
+  - name: mold_links
+    description: Sites sharing identical or related molds
+    detail_level: detailed
+  - name: stylistic_groups
+    description: Stylistic group or production series membership
+    detail_level: moderate
+- name: Migration/Diffusion Evidence
+  description: Direct evidence for migration, artisan mobility, and cultural transmission
+  fields:
+  - name: artisan_mobility_evidence
+    description: Evidence for artisan mobility (shared molds, fabrics, kiln tech,
+      epigraphy)
+    detail_level: detailed
+  - name: artisan_mobility_indicator_type
+    description: Typology of evidence for artisan mobility
+    detail_level: detailed
+    values: *id015
+  - name: technological_transfer_indicators
+    description: Indicators of technological knowledge transfer
+    detail_level: detailed
+  - name: iconographic_transmission_pathways
+    description: Documented pathways of iconographic transmission
+    detail_level: detailed
+  - name: cultural_transmission_mode
+    description: Theoretical classification of diffusion mechanism
+    detail_level: detailed
+    values: *id016
+  - name: cultural_contact_indicators
+    description: Material indicators of cross-cultural contact
+    detail_level: detailed
+  - name: network_analysis_metrics
+    description: Pre-calculated network measures for site in mold-link/iconographic
+      networks
+    detail_level: detailed
+  - name: network_centrality_metrics
+    description: Degree, betweenness, eigenvector centrality for sites in networks
+    detail_level: detailed
+  - name: comparative_corpus_included
+    description: Whether study systematically compares with external corpora for diffusion
+      claims
+    detail_level: moderate
+    type: boolean
+  - name: negative_evidence_documented
+    description: Whether absence of expected types/molds/iconographies is documented
+    detail_level: moderate
+    type: boolean
+- name: Theoretical/Interpretive
+  description: Research questions, theoretical frameworks, and interpretive conclusions
+  fields:
+  - name: research_question_addressed
+    description: Primary research question(s) addressed by the publication
+    detail_level: moderate
+  - name: theoretical_framework
+    description: Explicit theoretical framework employed
+    detail_level: moderate
+  - name: theoretical_framework_explicit
+    description: Named theoretical approach
+    detail_level: detailed
+    values: *id017
+  - name: migration_model_proposed
+    description: Migration model proposed (if any)
+    detail_level: detailed
+  - name: diffusion_mechanism_identified
+    description: Diffusion mechanism identified
+    detail_level: detailed
+  - name: key_conclusions
+    description: Key conclusions relevant to migration/diffusion
+    detail_level: detailed
+  - name: interdisciplinary_methods
+    description: Methods beyond traditional typology
+    detail_level: detailed
+    values: *id018
+- name: Data Availability
+  description: Digital availability, museum collections, and repository information
+  fields:
+  - name: museum_collection
+    description: Holding museum/institution
+    detail_level: brief
+  - name: publication_status
+    description: Published, in press, preliminary report, unpublished
+    detail_level: brief
+    values: *id019
+  - name: digital_availability
+    description: Digital availability of data/images
+    detail_level: moderate
+  - name: 3d_model_availability
+    description: Whether 3D models exist with platform and resolution metadata
+    detail_level: moderate
+  - name: reanalysis_flag
+    description: Whether publication represents reanalysis of legacy data with new
+      methods
+    detail_level: moderate
+    type: boolean
+  - name: ethical_provenance_statement
+    description: Statement on collection history, legality, community engagement,
+      Indigenous stakeholder involvement
+    detail_level: moderate
+- name: Dedicator/Social Context
+  description: Inferred social context of dedication and use
+  fields:
+  - name: dedicator_demographics_inferred
+    description: Inferred dedicator categories from figurine types and context
+    detail_level: detailed
+    values: *id020
+uncertain_fields:
+- workshop_attribution
+- mold_family_id
+- production_sequence_position
+- artisan_mobility_evidence
+- cultural_transmission_mode
+- network_centrality_metrics
+- dedicator_demographics_inferred
+- greek_model_identified
+- local_innovation
+- distribution_radius
